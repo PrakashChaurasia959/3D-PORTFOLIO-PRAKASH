@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#040814" />
+    <title>PRAKASH CHAURASIA | Aspiring Software Developer &amp; Full Stack Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Prakash Chaurasia — Aspiring Software Developer, Java Developer, and Full Stack Developer from Kushinagar, India. Explore projects including AgriTech AI and EarthWatch, technical skills, internships, and downloadable resume."
+    />
+    <meta
+      name="keywords"
+      content="Prakash Chaurasia, Software Developer, Java Developer, Full Stack Developer, Spring Boot, React.js, TypeScript, FastAPI, Kushinagar, AgriTech AI, EarthWatch"
+    />
+    <meta name="author" content="Prakash Chaurasia" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PRAKASH CHAURASIA | Software &amp; Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="B.Tech CSE (2023–2027) undergraduate building Java, Spring Boot, React, TypeScript, FastAPI, and Machine Learning applications."
+    />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="/profile-photo.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PRAKASH CHAURASIA | Software &amp; Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Aspiring Software Developer, Java Developer & Full Stack Developer based in Kushinagar, India."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply stored theme immediately to avoid FOUC -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('prakash-portfolio-theme');
+          var root = document.documentElement;
+          if (stored === 'light') {
+            root.classList.remove('dark');
+            root.classList.add('light');
+          } else {
+            root.classList.add('dark');
+            root.classList.remove('light');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Prakash Chaurasia",
+        "jobTitle": "Aspiring Software Developer | Java Developer | Full Stack Developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kushinagar",
+          "addressRegion": "Uttar Pradesh",
+          "addressCountry": "IN"
+        },
+        "email": "mailto:prakashchaurasia959@gmail.com",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Bansal Institute of Engineering and Technology, Lucknow"
+        },
+        "sameAs": [
+          "https://linkedin.com/in/prakash-chaurasia-a629132a1/",
+          "https://github.com/PrakashChaurasia959",
+          "https://prakash-chaurasia-portfolio.netlify.app"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

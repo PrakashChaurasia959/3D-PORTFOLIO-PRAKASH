@@ -1,0 +1,217 @@
+{
+  "planHash": "331ae40357c933f7aa5434cfdcde23236904773c5d8a947167f02a650bea1447",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-11T17:14:15.9506343Z",
+  "retryCount": 1,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "lint",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E 3d-portfolio-prakash@0.0.0 lint\r\n\u003E oxlint\r\n\r\n",
+        "durationMs": 607
+      },
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E 3d-portfolio-prakash@0.0.0 build\r\n\u003E tsc -b \u0026\u0026 vite build\r\n\r\n\u001B[36mvite v8.4.2 \u001B[32mbuilding client environment for production...\u001B[36m\u001B[39m\r\ntransforming...\r\n\u2713 2678 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\ndist/index.html                                    3.81 kB \u2502 gzip:   1.50 kB\r\ndist/assets/agritech-ai-DnvQYfDr.webp             34.87 kB\r\ndist/assets/earthwatch-Ck-yp9Yl.webp              40.61 kB\r\ndist/assets/profile-photo-DAreADsk.webp           42.20 kB\r\ndist/assets/index-BF7CNwrS.css                    65.09 kB \u2502 gzip:  10.45 kB\r\ndist/assets/index-91BRsRF3.js                    466.75 kB \u2502 gzip: 145.02 kB\r\ndist/assets/InteractiveBackground3D-DnhoCJXv.js  542.08 kB \u2502 gzip: 134.76 kB\r\n\r\n\u001B[32m\u2713 built in 688ms\u001B[39m\r\n",
+        "durationMs": 1882
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E 3d-portfolio-prakash@0.0.0 test\r\n\u003E node --test\r\n\r\n\u2714 publishes the supplied resume PDF unchanged (76.0332ms)\r\n\u2139 tests 1\r\n\u2139 suites 0\r\n\u2139 pass 1\r\n\u2139 fail 0\r\n\u2139 cancelled 0\r\n\u2139 skipped 0\r\n\u2139 todo 0\r\n\u2139 duration_ms 173.0991\r\n",
+        "durationMs": 719,
+        "testResults": {
+          "testFramework": "unknown",
+          "runnerDetectedFrom": "none",
+          "testsTotal": 0,
+          "testsPassed": 0,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": true
+        }
+      },
+      {
+        "name": "home-page-responds",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\n\u003Chtml lang=\u0022en\u0022 class=\u0022dark\u0022\u003E\n  \u003Chead\u003E\n    \u003Cscript type=\u0022module\u0022\u003Eimport { injectIntoGlobalHook } from \u0022/@react-refresh\u0022;\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () =\u003E {};\nwindow.$RefreshSig$ = () =\u003E (type) =\u003E type;\u003C/script\u003E\n\n    \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\n    \u003Cmeta charset=\u0022UTF-8\u0022 /\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022 /\u003E\n    \u003Cmeta name=\u0022theme-color\u0022 content=\u0022#040814\u0022 /\u003E\n    \u003Ctitle\u003EPRAKASH CHAURASIA | Aspiring Software Developer \u0026amp; Full Stack Engineer\u003C/title\u003E\n    \u003Cmeta\n      name=\u0022description\u0022\n      content=\u0022Portfolio of Prakash Chaurasia \u2014 Aspiring Software Developer, Java Developer, and Full Stack Developer from Kushinagar, India. Explore projects including AgriTech AI and EarthWatch, technical skills, internships, and downloadable resume.\u0022\n    /\u003E\n    \u003Cmeta\n      name=\u0022keywords\u0022\n      content=\u0022Prakash Chaurasia, Software Developer, Java Developer, Full Stack Developer, Spring Boot, React.js, TypeScript, FastAPI, Kushinagar, AgriTech AI, EarthWatch\u0022\n    /\u003E\n    \u003Cmeta name=\u0022author\u0022 content=\u0022Prakash Chaurasia\u0022 /\u003E\n    \u003Cmeta name=\u0022robots\u0022 content=\u0022index, follow\u0022 /\u003E\n\n    \u003C!-- Open Graph --\u003E\n    \u003Cmeta property=\u0022og:type\u0022 content=\u0022website\u0022 /\u003E\n    \u003Cmeta property=\u0022og:title\u0022 content=\u0022PRAKASH CHAURASIA | Software \u0026amp; Full Stack Developer\u0022 /\u003E\n    \u003Cmeta\n      property=\u0022og:description\u0022\n      content=\u0022B.Tech CSE (2023\u20132027) undergraduate building Java, Spring Boot, React, TypeScript, FastAPI, and Machine Learning applications.\u0022\n    /\u003E\n    \u003Cmeta property=\u0022og:locale\u0022 content=\u0022en_IN\u0022 /\u003E\n    \u003Cmeta property=\u0022og:image\u0022 content=\u0022/profile-photo.jpg\u0022 /\u003E\n\n    \u003C!-- Twitter Card --\u003E\n    \u003Cmeta name=\u0022twitter:card\u0022 content=\u0022summary_large_image\u0022 /\u003E\n    \u003Cmeta name=\u0022twitter:title\u0022 content=\u0022PRAKASH CHAURASIA | Software \u0026amp; Full Stack Developer\u0022 /\u003E\n    \u003Cmeta\n      name=\u0022twitter:description\u0022\n      content=\u0022Aspiring Software Developer, Java Developer \u0026 Full Stack Developer based in Kushinagar, India.\u0022\n    /\u003E\n\n    \u003Clink rel=\u0022icon\u0022 type=\u0022image/svg\u002Bxml\u0022 href=\u0022/favicon.svg\u0022 /\u003E\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.googleapis.com\u0022 /\u003E\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.gstatic.com\u0022 crossorigin /\u003E\n    \u003Clink\n      href=\u0022https://fonts.googleapis.com/css2?family=JetBrains\u002BMono:wght@400;500;600\u0026family=Plus\u002BJakarta\u002BSans:wght@400;500;600;700;800\u0026family=Space\u002BGrotesk:wght@600;700\u0026display=swap\u0022\n      rel=\u0022stylesheet\u0022\n    /\u003E\n\n    \u003C!-- Apply stored theme immediately to avoid FOUC --\u003E\n    \u003Cscript\u003E\n      (function () {\n        try {\n          var stored = localStorage.getItem(\u0027prakash-portfolio-theme\u0027);\n          var root = document.documentElement;\n          if (stored === \u0027light\u0027) {\n            root.classList.remove(\u0027dark\u0027);\n            root.classList.add(\u0027light\u0027);\n          } else {\n            root.classList.add(\u0027dark\u0027);\n            root.classList.remove(\u0027light\u0027);\n          }\n        } catch (e) {}\n      })();\n    \u003C/script\u003E\n\n    \u003C!-- Structured Data --\u003E\n    \u003Cscript type=\u0022application/ld\u002Bjson\u0022\u003E\n      {\n        \u0022@context\u0022: \u0022https://schema.org\u0022,\n        \u0022@type\u0022: \u0022Person\u0022,\n        \u0022name\u0022: \u0022Prakash Chaurasia\u0022,\n        \u0022jobTitle\u0022: \u0022Aspiring Software Developer | Java Developer | Full Stack Developer\u0022,\n        \u0022address\u0022: {\n          \u0022@type\u0022: \u0022PostalAddress\u0022,\n          \u0022addressLocality\u0022: \u0022Kushinagar\u0022,\n          \u0022addressRegion\u0022: \u0022Uttar Pradesh\u0022,\n          \u0022addressCountry\u0022: \u0022IN\u0022\n        },\n        \u0022email\u0022: \u0022mailto:prakashchaurasia959@gmail.com\u0022,\n        \u0022alumniOf\u0022: {\n          \u0022@type\u0022: \u0022CollegeOrUniversity\u0022,\n          \u0022name\u0022: \u0022Bansal Institute of Engineering and Technology, Lucknow\u0022\n        },\n        \u0022sameAs\u0022: [\n          \u0022https://linkedin.com/in/prakash-chaurasia-a629132a1/\u0022,\n          \u0022https://github.com/PrakashChaurasia959\u0022,\n          \u0022https://prakash-chaurasia-portfolio.netlify.app\u0022\n        ]\n      }\n    \u003C/script\u003E\n  \u003C/head\u003E\n  \u003Cbody\u003E\n    \u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\n    \u003Cscript type=\u0022module\u0022 src=\u0022/src/main.tsx\u0022\u003E\u003C/script\u003E\n  \u003C/body\u003E\n\u003C/html\u003E\n\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major ver\n\u2026[truncated]",
+        "durationMs": 1080
+      },
+      {
+        "name": "resume-download-responds",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n%PDF-1.7\n\n4 0 obj\n\u003C\u003C\n/Filter /FlateDecode\n/Length 24103\n\u003E\u003E\nstream\nx\uFFFD\uFFFD\uFFFDI\uFFFD\uFFFDX\uFFFD,8\uFFFDU\uFFFD\u0006\uFFFD\u00FEYF\uFFFD\uFFFDS\uFFFD\u0006\uFFFD\uFFFD\uFFFD\uFFFD\u001F\u0014%\uFFFD\uFFFD\uFFFD\u0000\uFFFDru\uFFFD\u001E\uFFFD\uFFFD#O\u000B\uFFFD\uFFFDmp\uFFFD\u0018\uFFFD\uFFFD8\uFFFD\uFFFD\uFFFD\u07DF\uFFFDXU\uFFFD\u01E1\n\uFFFD6\uFFFDM\uFFFD\uFFFD\u007F\u003E\uFFFD\uFFFD?\uFFFD\uFFFD\uFFFDG\uFFFD\uFFFD\uFFFDS[\uFFFD\uFFFDz\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\u01F6\u002B\uFFFD\uFFFD?\uFFFD?\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\u002B\uFFFD\uFFFD\uFFFD\u001C\uFFFD\uFFFD\uFFFD\uFFFD\u000F\u05FF\uFFFD\uFFFD\uFFFD\u05FF\u0006\uFFFDW\uFFFD\uFFFD\uFFFD\uFFFD?\uFFFDz\u003C\u000E\uFFFD\uFFFD\u001E3\uFFFD\u0027\uFFFD\uFFFDcU\u001B\uFFFD\u001D\uFFFD\uFFFDn\uFFFDu}\uFFFD\uFFFDx\uFFFD-\uFFFD9\u03A3\uFFFD\uFFFD\u001B^\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\u0787\uFFFD=\uFFFD]\u0000\uFFFD\uFFFDM\u000E\uFFFD|Ks\uFFFD=~\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\u0019\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFDu\uFFFDc;\uFFFD\uFFFD\uFFFDq\u001E\nj\uFFFD\uFFFD\u0060s\uFFFD*\u0005m\u049A\uFFFD\uFFFDl\uFFFD\uFFFD\uFFFDF\uFFFD\uFFFD\u03E1=\u000E\uFFFD\uFFFDr\uFFFD\uFFFDq\\\u0027\u06A0\uFFFD8\uFFFD34\uFFFD\uFFFD5\uFFFD2H\uFFFD\uFFFD\u0006\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD-\u0004\uFFFDg\u0001%ly\uFFFD\uFFFDa\uFFFDM\uFFFD\uFFFD?\uFFFD\uFFFDgwI=\uFFFD?\uFFFDeM\uFFFD\u07F6~v\uFFFD\uFFFD\u01EE\u002B\u007F5\uFFFD\u0027/\uFFFD\uFFFD\uFFFD*;\u01F0\uFFFDu\u01E1\uFFFD\uFFFD\uFFFD\uFFFDa\uFFFD\uFFFD\uFFFD\uFFFD6\u0005\uFFFD\uFFFD\uFFFD\u0453}q\uFFFD\uFFFD\b\uFFFD-\uFFFD\uFFFDP\u001D\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD$0\uFFFDc\uFFFD\uFFFD2\u0014\uFFFD8\uFFFD\uFFFDMe\uFFFD\uFFFDm\uFFFDI9:\uFFFD\uFFFD]\u0439\uFFFD\uFFFD\uFFFD\uFFFD,\uFFFDu\uFFFD\u0019\uFFFDz\uFFFD\uFFFD\u000F\u001F\uFFFD\uFFFDC\u03CB\uFFFDrP{\uFFFD\u001B}\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\u002B\uFFFD\uFFFD\u0014\uFFFDn\uFFFD\u0022\u0010\uFFFD\\\uFFFD\uFFFD*\uFFFD\uFFFD\u001F\uFFFD\u001FUe7//Tu\u0005\uFFFD\u0026\uFFFD\uFFFD\uFFFDgt\uFFFD\u000B\uFFFDW\uFFFD\uFFFD\uFFFD\uFFFDq\uFFFD\uFFFD\u0367\uFFFD\uFFFD\u04BD\u0060yx\u02F5\uFFFD\u002B\uFFFD\uFFFDg\uFFFD\uFFFD\uFFFD\uFFFDaX\uFFFD\uFFFD\uFFFD\uFFFD\u00E0T\uFFFDz\uFFFD\uFFFD\uFFFD\u0007\uFFFD:\uFFFDM\uFFFD/\u0060\f\uFFFDW\uFFFD\uFFFDu\uFFFD\uFFFD\uFFFD\uFFFD1\uFFFD\u0005\uFFFD\u0016\u0532\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\u0010\u001C\u02CF\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD.gu\u0015.^N\uFFFD\u001EhS\u0007t\uFFFDS\uFFFDp\uFFFD\uFFFD\uFFFDw\uFFFD\uFFFDm\uFFFD\uFFFD\uFFFD\u0003/wX\uFFFD\uFFFD\uFFFD\uFFFDf\uFFFD\te\uFFFD\uFFFD\uFFFD#\uFFFDcg\uFFFD\uFFFD\r\uFFFD\u0022\uFFFD\uFFFDr\uFFFD^\uFFFD\u007FO\uFFFD\uFFFD\uFFFDwv\uFFFD\uFFFD\u00180X5\u001E\uFFFD\uFFFD\uFFFD\u0017CW\uFFFDk\u0001\uFFFD\u0011\u0060\uFFFD\uFFFD\uFFFD\u074E\uFFFD\uFFFD\uFFFD\uFFFDn\uFFFD\uFFFD\u0022pY\u0011t6\u001A\uFFFD\uFFFDz~\uFFFDrDC\uFFFD\u000E\uFFFDB\u05CF\uFFFDGwa_\uFFFD\u000F:#:\uFFFD1\uFFFD\u0060\u0001ck\u0018\uFFFD[\uFFFD\uFFFD\u0015\u0012\uFFFD\u0060\uFFFD\uFFFD\u001Fl6\u0003i\uFFFDF\uFFFD\uFFFDw\uFFFD_\u001E\u0060\uFFFDX\u001F\uFFFD\uFFFDFS\u001C0fS\uFFFD\u00C0]\uFFFDM7\uFFFDK\uFFFD\uFFFD\uFFFD\u003C%P\uFFFD\u00078N\uFFFD\uFFFD8\uFFFDh\uFFFDe\uFFFD\uFFFD|\uFFFD\uFFFD\u003E\uFFFD\uFFFDM\uFFFD\u0019\uFFFD\uFFFD\uFFFD\u0371=\uFFFD\uFFFD\u0005\nIm\uFFFD\u003CV\uFFFD\uFFFD\u003C,\uFFFD\uFFFD_t6\u0642\uFFFDc\uFFFD1\uFFFD/\uFFFD\uFFFD|\uFFFD\uFFFD\f\uFFFD\u0015m\uFFFD\uFFFD\uFFFD\uFFFD:\u000F\uFFFD\uFFFD\uFFFD.\uFFFDt\f[\uFFFD\uFFFD\u032A\uFFFD\u0006Z\u002B\u0000\uFFFD\uFFFD\uFFFD\uFFFD\rg]\u0003\uFFFD^\uFFFDR9\u0004\uFFFD^\uFFFD@\uFFFD\u000F\uFFFD\uFFFDH@\u0006\uFFFD\u0717;\u0010n\uFFFD|\uFFFD\u001C\uFFFDv\uFFFD\uFFFD\uFFFDJ\uFFFD\u0002Itf8K\u0004\u001B\uFFFD\u0014\uFFFDn\uFFFD\uFFFDj*\uFFFD\uC167\uFFFD\uFFFD]\r\uFFFDrR,\uFFFD\uFFFD\uFFFD\u00C7bL\uFFFD\uFFFDl\u0002~F\uFFFDn\u0017\uFFFD\uFFFDq\uFFFD\u001Ep\uFFFD\u000F\uFFFD\uFFFD\uFFFD\uFFFD)l[\uFFFDt\uFFFD\u0103\uFFFD\uFFFD\u001AS_\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD*\uFFFD\uFFFDh\uFFFD\uFFFDa\uFFFD\u0060v\b\uFFFD\uFFFDFG3\uFFFD,\uFFFD\uFFFD\u001C\uFFFDH\uFFFD4\u00D3\uFFFD\uFFFD\u001D\u00F4\uFFFD\uFFFDck\uFFFDj\u030E8[\uFFFD\uFFFD\u007Fx\u0015\u06FEf\uFFFD\uFFFD\uFFFD\u0004\uFFFD.\uFFFD\u067F?IM\uFFFD\uFFFD\uFFFDa\u0390\uFFFDT\uFFFD\u0019W\uFFFD\u0014;\u0010\u0018v\uFFFD\u0393\uFFFD3\uFFFD)\t?;\uFFFD*\uFFFDJ\uFFFDUl\uFFFDU\uFFFD\uFFFD\uFFFDQl\uFFFD\u0026b\uFFFD\uFFFD\uFFFD\u02CA\uFFFDh\uFFFD\uFFFD(\uFFFDE\uFFFD\uFFFD*\uFFFD\uFFFD\u00CA\uFFFD\uFFFD.\uFFFDB\uFFFD\uFFFD]\uFFFD\uFFFD\u0616\uFFFD^\uFFFD\u060E\uFFFDr\uFFFD,\u0022q\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFDf/Pl\uFFFDF\uFFFD,\uFFFD\uFFFDoX)\uFFFDa9\uFFFD!\uFFFDMMU\uFFFD\uFFFD:7\uFFFDQWe\uFFFD\u000F\u048F\uFFFD\uFFFD\uFFFD\uFFFD\u0007\u0026\uFFFD.\uFFFD\u045E\uFFFD\uFFFD\u0007f\uFFFD\\\u0060\u05D7/\uFFFDA\\\n]\uFFFD\uFFFDLE\uFFFD\uFFFDD\uFFFD\u0012\u003Cx\uFFFD/X\uFFFD\u0017\uFFFD\uFFFD\uFFFD\u001D\uFFFD\u003C\uFFFD\uFFFD\r\u000Bf\uFFFDX\u007Fn/\u007Fbt\uFFFD\u0001e\uFFFD\uFFFDz\u0002\uFFFD\uFFFD\u0027\uFFFDW\uFFFDK3l\uFFFD-F\u04D9\uFFFD2\uFFFDe\uFFFD\uFFFDjF5\u0004\uFFFD\uFFFD\uFFFD\uFFFDe\uFFFD\uFFFDc:\uFFFD\uFFFD1a\uFFFDt\uFFFD\uFFFD:\u000EG\u0000\u01AA\uFFFD\uFFFDU\u06FF\uFFFD\uFFFD\uFFFDT(\u00B6\u0026M\uFFFD2\f;~\uFFFD\u001C\uFFFD\uFFFD\uFFFDSXw\uFFFDk\uFFFDE\uFFFD\u03AC\uFFFD\uFFFD(n\u04D5\uFFFD0\uFFFD.\u0004\uFFFD\uFFFD{p\uFFFDZ\\h\uFFFD\u0002\uFFFD:\uFFFD\uFFFD\uFFFDo\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\u03709\nl\u001Dr\uFFFDt\b\uFFFDa\uFFFDpCI\uFFFD2\uFFFD7\uFFFD\uFFFD\u0018zS\uFFFD%\uFFFDb\uFFFD\t.L\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\f\uFFFD\uFFFDQ\u003C\uFFFD\uFFFD\t\uFFFD6\uFFFD\u000F\u0226E^\u01A4\uFFFD\uFFFD\uFFFD\uFFFD\uFFFDi\uFFFDk\uFFFDsu\u0015X\uFFFD{\u001C$\uFFFD\uFFFDP\uFFFD\uFFFDz-\fs\uFFFDID\uFFFDp\u0006\u0010(\u0011\u0012\uFFFDxQ\uFFFD\u0027\uFFFDm\u0005\u007F@\uFFFD\\g\u0016\uFFFD\u0019~\u0012\uFFFD\uFFFD\uFFFD%\uFFFD\uFFFD\uFFFDu\uFFFD\uFFFD^o\uFFFD\uFFFD\uFFFDe\u003E5\uFFFD\uFFFD\uFFFD\u05E7lP\uFFFD),\uFFFD:\uFFFD{\u0012-MT\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\u0004\uFFFD\uFFFD\u0022\u001Dl\uFFFD\uFFFD_\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\u001B\uFFFD\u001C\u001E\uFFFDc\uFFFD\uFFFD\u001C\uFFFD\u0022Sf\uFFFDd\uFFFD\u001An\uFFFD\uFFFD\uFFFDh\uFFFDp\uFFFD\uFFFD|\uFFFD\u0683r\uFFFD\uFFFD!\uFFFD\uFFFD\uFFFDm\uFFFD\uFFFDj\uFFFD\uFFFD\u0026\u0018k\uFFFD\u0026\uFFFD0\uFFFD\u0026kt\u0016 \uFFFD9T3\uFFFD\uFFFDyZN,\uFFFD\uFFFDe\uFFFD\uFFFD\uFFFDO\uFFFD\f\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\u0013\uFFFD\uFFFDL\uFFFD/\uFFFD\uFFFD\u0005s\uFFFDy\uFFFD\u0010\uFFFD\uFFFD%%s\uFFFDB,\u0006\u000B\uFFFD\uFFFD\uFFFDe\uFFFD[W\uFFFD\uFFFD\uFFFD\u001D\uFFFD\u001DV\u0003\uFFFD\uFFFDv6\uFFFD\uFFFDylR\uFFFD\u002B\uFFFD\uFFFD|\uFFFD\uFFFDA\u001D\uFFFD\uFFFD\u001Ex\u000F\u0017\uFFFD\uFFFD-X\uFFFDm\uFFFDU\uFFFD\uFFFD}x\u0796\uFFFD=\u0005w\u0016\uFFFD\fl\u0000\btN.\uFFFD/\uFFFD\u070E\uFFFDB\uFFFD\u000E-\uFFFD\u001B\uFFFD;U\uFFFDH\uFFFD\uFFFD\uFFFD\uFFFD1\uFFFD\u000647\uFFFD\uFFFD\u0026\uFFFD\tr\uFFFD\uFFFD\u0019\uFFFD\uFFFD\uFFFDM\u001E\uFFFD\r\baq\uFFFD\uFFFD\uFFFD-,\uFFFD\uFFFDq\f7\u001E\uFFFD3\uFFFD\u001B\uFFFD\uFFFD\uFFFD\uFFFD\uFFFDx\uFFFD\uFFFD3S\uFFFDo\uFFFD@]2\uFFFD7PcM\uFFFDs\uFFFD\u0060}\uFFFD\uFFFD]#v\u002BCI\uFFFDh\u001C\uFFFD\\i\uFFFD\uFFFD\uFFFDS7\uFFFD\uFFFD?,\u000E\uFFFD\uFFFD\uFFFD\u007F\uFFFD\uFFFDJ\uFFFD?\uFFFDJ\uFFFD\uFFFD\uFFFDp\uFFFD?\n\uFFFD\uFFFD\u0005\uFFFD^\uFFFDC\uFFFDH\uFFFDB\uFFFD\u000F\uFFFD\u001F\uFFFD\uFFFD\uFFFD\uFFFD\u007F\u0004?\uFFFD=\uFFFD\u00079\u001AS\uFFFD\uFFFD\u000F\uFFFD\uFFFD\u0001\uFFFD\uFFFD\uFFFD*\uFFFDF\u007F\uFFFD[\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD7\u0014\uFFFD\uFFFD\uFFFDP\uFFFD\uFFFD\uFFFD7\u0014\uFFFD\u001B\n\uFFFD/\uFFFD\u0002\uFFFDa\uFFFDH\uFFFD\uFFFDT\uFFFD\uFFFD\uFFFD\uFFFDZE\uFFFD\uFFFD\u000F3A@\uFFFD\u0026\uFFFD*\uFFFDI\bf\u0022\uFFFD\uFFFD\u002B\u003EI\uFFFD\uFFFD9;\uFFFD\u0001\uFFFD6\uFFFD-h\u0085\b\uFFFDgb\uFFFD2\uFFFD\uFFFD\uFFFD\uFFFD \uFFFDp)k\u0010]\uFFFD1\uFFFD\u04A5BT\uFFFDlA)\u03C6p\u001E\u001B\uFFFD\uFFFD0\u000E\uFFFD\uFFFD\uFFFD\uFFFD\f\u000F\uFFFD\uFFFDh8\t,\u47EA\uFFFDal\uFFFD\uFFFDU\uFFFD\uFFFD\u00125\u003Ey\uFFFD\uFFFD4gV8\uFFFD\uFFFD\uFFFD(\uFFFD\u0001\u003E\u0011j\uFFFD?%K\uFFFD\uFFFD\r4-\uFFFD\uFFFD,:\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFDa\uFFFDH\u007F\u001Ak\u0763t\uFFFD\u0026\uFFFDc\uFFFD\uFFFD\uFFFD\u0013\uFFFD\uFFFD\uFFFD)\uFFFDa\uFFFD[\u0022\uFFFD\u0027X\uFFFD\u0004\u07D6c\u0731\uFFFD\uFFFD\u001D\uFFFD\uFFFD\u000BY\uFFFD\u001E[\uFFFDAvH\u0013k\uFFFD\u002B\uFFFD\uFFFD\u0138!\uFFFDg\uFFFD\u05BB\uFFFD\uFFFD|\u0060\uFFFD\u007F?k\uFFFD\uFFFD\u001706\uFFFD#-h\uFFFD\uFFFDr\uFFFDFo\uFFFD\uFFFD4\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD-\u001A=Y\uFFFD_\uFFFDZ\uFFFDf\u0007\uFFFD\uFFFDM\uFFFDqz3\uFFFD\uFFFD\uFFFD\uFFFDG\bk\uFFFD\uFFFD\u0022\uFFFD\uFFFD\uFFFD7Q\uFFFD\u001E8\uFFFD\uFFFDnN\uFFFD\uFFFD\uFFFD\uFFFD\uFFFDF\uFFFDO@\u00BCF\uFFFD\u00AA\u0457\uFFFDR\uFFFD\uFFFDN8\uFFFD\uFFFDS\uFFFD\uFFFDp\uFFFD\u82F6\uFFFDd\u0001=\uFFFDZ/\uFFFD\uFFFDi\uFFFDU\uFFFD\uFFFD4\uFFFDj\uFFFD#i\uFFFD\uFFFDB\u0022\u001A^\uFFFD\u045B\uFFFD!\u001A}P:\uFFFD\u0002\u0013\uFFFDN\uFFFD\uFFFD{\u007F\uFFFD\uFFFD\uFFFD\uFFFD\b\u0006\uFFFD\u003Eh\uFFFD#yq\uFFFD\uFFFD\u001A\uFFFD\uFFFD\uFFFD\uFFFD\u0014\uFFFD\uFFFD\u001A\uFFFD\uFFFD\uFFFD\uFFFDG\uFFFD{*\uFFFD@\uFFFD\uFFFD\uFFFDo!\uFFFD\uFFFD\u000E\uFFFD\u001A\u001Es\uFFFD/\uFFFD1\uFFFDK\uFFFD\uFFFD\uFFFDX\uFFFD\uFFFDW\uFFFD{\uFFFD\u0007\uFFFD\uFFFD\u0011\uFFFDcr\u000F\uFFFD~\uFFFDM\uFFFD!7\uFFFD\u001D\u000F\u0060W\u002B\uFFFD\u0007jZH\uFFFD\u0015rO\uFFFD\uBDC3K\uFFFD*r\uFFFD\uFFFD.m\uFFFD\uFFFD\uFFFDi\u0006\uFFFD\rr\uFFFD\uFFFDoUe\uFFFDe\uFFFD\uFFFD\u001E\uFFFD\u0007,\uFFFD\uFFFDB\uFFFD\uFFFD\u0014\uFFFD\uFFFD\uFFFD=6d\u000F\uFFFD{\uFFFD\uFFFD2_B\uFFFD\uFFFD\uFFFD\u002BQ\uFFFDy[p-x\uFFFD\u0014U\uFFFDO\u0005\uFFFD\uFFFD\u001D\u003E\u0014\u0012c\uFFFD\uFFFD\uFFFD[\uFFFD4n\uFFFDK\u0003\uFFFDs\uFFFD\uFFFD\uFFFD,}Z\uFFFDjl$\uFFFD9,\u0027^018\uFFFDXb#M\uFFFD\uFFFD\uFFFDc#\uFFFDT5\u0014\u007F\uFFFD\uFFFD\uFFFD\uFFFD\u052E\u0005\u001F \uFFFD\uFFFD\u0001\u07EB\uFFFD\uFFFD8\uFFFD\u0000\uFFFD\uFFFDb\uFFFD\u0006\u0017Cc\uFFFD\uFFFD\uFFFD\uFFFD\u0015\u0027\uFFFD\u0018\uFFFDY,\uFFFDn\uFFFD\uFFFD\u001E\uFFFD\uFFFD\uFFFD\u007F\uFFFDv\u002B9F\uFFFDi=x\n\uFFFD0\u073B\t\uFFFDe\uFFFD\u03EF\uFFFD|a\uFFFD(75\uFFFD\uFFFD_\uFFFD\u0018L\u03429S\uFFFD\uFFFDjj\u0016\uFFFDMMbt\u0014\uFFFDybB\uFFFD\uFFFD\uFFFD\uFFFDF\uFFFD\uFFFD\uFFFD\u0011\u0018(\uFFFD\uFFFDl\u003CNo\u01A6\u0026\uFFFD9\uFFFD\uFFFD\uFFFD\uFFFD\u0011\uFFFD\uFFFD?\u0013=z\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\u04F6f\u0012=\uFFFD\u0015\uFFFD\uFFFD\uFFFD|*z\uFFFDt\n\uFFFD\u061Am\uFFFD\uFFFD\uFFFD\uFFFDG\uFFFD\uFFFD5\uFFFD\uFFFD\uFFFD\u0017D\uFFFDR[\uFFFD=\uFFFD$\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD?\uFFFD|I)\uFFFD\uFFFDU\u003C.\u0007A;\uFFFD9\uFFFDe\u001F4\u007F\uFFFD\u02FA\u001E\uFFFD\uFFFD3\uFFFD\u0011SV\uFFFD5\u000ET\u0012s\uFFFD\uFFFDL\uFFFD7o\u0022\u0002\u02E9O\f\u001C\uFFFDQ\uFFFDmX.N\uFFFD\uFFFDD\uFFFD(_\uFFFDdDE5\uFFFD2\uFFFD\uFFFD\u0026\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\u0060\uFFFD\uFFFD\uFFFD\uFFFD\u001D\uFFFD\uFFFD\uFFFD\u0027\uFFFD\uFFFDaS_i\uFFFD\uFFFDg\uFFFD\uFFFD_0\uFFFDB9\uFFFD\uFFFDs\n\n\uFFFD\uFFFD\u0001UM\uFFFD-\u0002\uFFFD\uFFFD\uFFFD\uFFFD%\u0019\uFFFD\uFFFD\u0010\uFFFDL\u000E\uFFFDJ\uFFFD\uFFFDHBl\uFFFDOb\u0012\uFFFD\uFFFD}B.\bF\uFFFD\uFFFD\uFFFD\uFFFD\uF891\uFFFD(\u000F}\u0017R%\u0012?=\u003C\uFFFD2xuH\u0645\uFFFD\uFFFDQY\uFFFD2\u000E\u0012\uFFFD4\uFFFD\u000F\u001EyC\uFFFD\u00264Q\uFFFD\uFFFD\uFFFD\u000Ew\u0293f\uFFFD\uFFFD[t\uFFFD\uFFFD\u03F0\u02B1\uFFFDyy\u0002\uFFFD%\uFFFD\uFFFDH\u0015\uFFFD\uFFFDiZD\f\uFFFD\uFFFD\u00265\uFFFDX\u001C\tf,\uFFFD\uFFFDhX\bI\uFFFD\uFFFD\uFFFD\u0012\uFFFD\uFFFD=b-$t\uFC66\u0010\u0280\uFFFD4Y\u000F\uFFFD\uFFFD\u0001t,h\uFFFD\u0013{\uFFFD\u0000\uFFFD\uFFFD\uFFFD\uFFFD 2\uFFFDCxl\uFFFD\uFFFDe\uFFFD\uFFFD\uFFFD=L\uFFFD\u03AC\u0018\uFFFD\uFFFD\u0002\n\u0017B\uFFFD\u0005\uFFFD\u0676?\uFFFD|\u0012c\uFFFD\uFFFD\uFFFD\uFFFD\u0001w0\u0001\u06C85~\u07AE\uFFFD\u0001\uFFFD\u0012b\uFFFD\uFFFDn\u0002\uFFFDt\uFFFD\uFFFD1a\uFFFD\u0014\uFFFDZ\uFFFD\uFFFD|d\u0019\uFFFDp\uFFFDb\u0014x]\uFFFD\uFFFD\uFFFD\uFFFD{\uFFFD\uFFFD\u01A7N\uFFFDa\uFFFD=\uFFFD[\uFFFD\u000E\n_\u007FE\uFFFD\u0016\uFFFD\r\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD@\u068Eb\uFFFDk[.D\uFFFD)\uFFFD\uFFFD,\uFFFD\uFFFD\uFFFD\u0022\uFFFD\n\u0060\uFFFDFn\u0017\uFFFD\uFFFD.\u0026\u000F7\uFFFDKA\u0018\uFFFD\uFFFD}\uFFFD\uFFFD\uFFFD\uFFFD4#\uFFFDF\uFFFD\uFFFD|a\uFFFDl$j\uFFFDcq\uFFFD(rI@\uFFFD\uFFFD$\bCc\u001B_\uFFFDFd\uFFFDq\uFFFD\uFFFD=\uFFFDi\uFFFD\uFFFD2\uFFFD\uFFFD\uFFFD\u001EVU\uFFFD{\uFFFD\u001C\uFFFDxGgGbQ\uFFFD\uFFFDRt\uFFFD\uFFFD\uFFFD\uFFFDj\uFFFD\u003Et\uFFFD!\uFFFD\uFFFD\uFFFD\u002B\uFFFDF\uFFFDD\uFFFD\u0002\uFFFD\uFFFD\uFFFD\uFFFD\u0005\uFFFD\uFFFD\u0060\uFFFD\uFFFD\uFFFD1\u0017\uFFFD\u0006F\uFFFD\uFFFD\uFFFD=M\uFFFD=)\u0005\uFFFD2\uFFFD\u0017pU\u000E\f\u0004\u0542\uFFFD\uFFFD]uU\uFFFD\u002B\u007F\uFFFDmA\uFFFDV\uFFFD\u0027\uFFFD\uFFFD\uFFFD\u001C\uFFFD\uFFFD\uFFFD\u003E)hNv60\uFFFD\uFFFD#G,\u0026z\uFFFD\u0014Z\u0005^\uFFFD\uFFFD-\uFFFD\uFFFD\uFFFD\uFFFD\uFFFDo\uFFFD\u000F\u0002e\uFFFDM\u002BT\uFFFD\uFFFD\uFFFD\t\u0016\uFFFD\uFFFD\uFFFD^\uFFFD\uFFFD\uFFFD\uFFFDG\uFFFD\uFFFD!\uFFFD\uFFFD\u001C\uFFFD\uFFFD \uFFFD\uFFFDm\u0012\u0027*\uFFFD\u0027pv\uFFFDn\uFFFDP\u0006\uFFFDFP\uFFFD\u0027\n\uFFFD\uFFFD\uFFFD\uFFFD[\u0002\uFFFD.\u007Fq\u05FD\uFFFD2\uFFFD3,C\uFFFD\uFFFD\u000Fmp\uFFFD\uFFFD\uFFFDRX\u0012\uFFFD\u0001b\uFFFD\u0015f*\uFFFD\uFFFDq\uFFFD\u0019}x-\u003E\uFFFD\u0013\uFFFD\uFFFD\uFFFD\uFFFD\uFFFDs\uFFFD\u02D6#M\uFFFD\uFFFDC\uFFFD\uFFFD\uFFFDa}0\tr]b\u001F\uFFFD\uFFFD\u0018\uFFFD\uFFFDu\u002B\uFFFD\uFFFDQ\u001AY\uFFFD\r\b]\uFFFDm=\uFFFD\uFFFD\u0005F\uFFFD7.*@\uFFFD{\uFFFD-rR\uFFFDD=\u0011 \uFFFD\uFFFDz\uFFFDVo\uFFFD\uFFFDW\uFFFD\uFFFD)\uFFFDP\uFFFD\uFFFDO\u007F\uFFFD\uFFFDc\uFFFD\t\uFFFD\u0010PvC\u0000G\uFFFD8\uB6CD\uFFFD(T\uFFFD\u0012\uFFFD/\uFFFD\u0027)\uFFFDF\uFFFD\u0017\uFFFD\uFFFD\uFFFDC\uFFFD2W\uFFFDs\n\u001DY\uFFFD\uFFFD3\uFFFD\uFFFD\uFFFD\u0007\uFFFD\uFFFDIOw\uFFFDxc\uFFFD\uFFFD\uFFFDBq\u0459\u001C\uFFFD)\u0004\uFFFDz\uFFFD\u0019\uFFFD\uFFFD\uFFFD[C\uFFFD\r-2\uFFFD\uFFFD\r\uFFFD\uFFFD\r\uFFFD\u001A\u03D8\uFFFD\u00607{\uFFFD\u001F\u0001j\uFFFD\uFFFD\uFFFD\u0006\uFFFD\uFFFD*\uFFFD\uFFFD\uFFFDc\u0019\uFFFD\u0010\uFFFDf4\uFFFD\uFFFD\uFFFDdNd\u001C\uFFFD\uFFFDy\uFFFD\uFFFDn\uFFFD5Z1\uFFFDm\uFFFD\u000B\uFFFD\uFFFDs8\uFFFDsL\u03D7\u010F\uFFFD\uFFFD\uFFFD\f}\uFFFD\uFFFD\u0012rt\u0267\uFFFD9g\uFFFD\u003E_\uFFFDp1\uFFFDz9_z\uFFFD\uFFFD?L\uFFFD\uFFFD\uFFFD\uFFFD~\uFFFD\uFFFD\uFFFD/\u001A\uFFFD|u\uFFFD}\u01C2\uFFFDb\uFFFD\uFFFD\r\u0060\uFFFD\uFFFD\uFFFD\u0236\u0006\uFFFD=\u0018\uFFFD#\u0002}\u0015\uFFFD\u0022y\u001C\uFFFD\uFFFD\uFFFD\uFFFD^4e\t|b\uFFFD\uFFFD\u0026\uFFFD2\u079A\\\u0004\u0012[s$\u000B\uFFFDl\uFFFD[\u0018mM\u000E\u003C\uFFFD\uFFFD\u003C\u065A\uFFFD\uFFFD\uFFFD\uFFFD\u001A\u0026\u020C5\uFFFD|*\uFFFD\u0018k\uFFFD0\uFFFD?@\uFFFD\u001A\uFFFDl\u0019\uFFFD\u0001\u0022\u3663\uFFFD-\uFFFDa\uFFFD\f\uFFFD/\uFFFD\uFFFDa\uFFFD\uFFFD\uFFFD\uFFFD\\\u000F\u001FMM\uFFFD\uFFFD\uFFFD\u0005=K\uFFFDk\uFFFDbfTeb\uFFFDG*\uFFFD\uFFFD\uFFFDI\uFFFD\uFFFD\u071F\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\\f\uFFFD_\uFFFD|\uFFFDg\uFFFDOxz\uFFFD\uFFFD\uFFFD\uFFFD\uFFFDpB\u001C\uFFFD7\u0012\uFFFD\uFFFD=\uFFFD \u02D49O\uFFFD\uFFFD\u0555\uFFFDI\u0010\uFFFD8\u0022\uFFFD\uFFFD\uFFFD4C\u003C\uFFFD\uFFFD\uFFFDp\uFFFD1x\u001Ee\u007F\u05B4\uFFFD\uFFFD\uFFFD|@\uFFFD\uFFFDhaT9\uFFFD\uFFFDaK\uFFFD\uFFFD\uFFFD\uFFFDA$$\uFFFDK]8\uFFFD;\f4H{\uFFFD-wy\uFFFD@l\uFFFD\uFFFD8\\P\u0001b\uFFFDF~gC\u0011\uFFFD\uFFFD4\u001B8\uFFFD-\uFFFD\uFFFD\uFFFD\u0514\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD%\uFFFD\n\uFFFDs\r\uFFFDc\uFFFD^\uFFFD\uFFFD\uFFFDO\u0010\uFFFD-%\uFFFDd\u0660N^y\u00171@FB\uFFFD\u0406w\u000F\uFFFD\uFFFD3.\uFFFD\t\uFFFDh\uFFFD@\u0019\uFFFD\uFFFD\u001E\uFFFDC\uFFFD5\u00E6\uFFFD\uFFFD\uFFFD7b\uFFFDG\uFFFD\uFFFD\uFFFD\b\u0019\uFFFDQ\u0018\uFFFD\uFFFD\uFFFD\uFFFD\u0006\uFFFD\uFFFD\uFFFD\u0002\uFFFD^\uFFFD\uFFFD\uFFFD]lI\u0003\uFFFD!\uC1607,\u0060D\uFFFD\u0015\u0026\uFFFD\u003C\uFFFD\uFFFDp\uFFFD\u000E\uFFFD\uFFFD\uFFFD\u0006\uFFFD\u0060\u0015\uFFFD1GJ\uFFFD\uFFFDl\uFFFD\uFFFD?kc\uFFFD\uFFFDE=\u003E\bl\uFFFDk\u02A44~\uFFFD\uFFFDZ\uFFFDgtr\uFFFDs\uFFFDH\u0003J$\u0019\uFFFDa\uFFFD\uFFFD3zy\u002BBtC\u0006\uFFFD\u0012\u0011I8\uFFFD\u001F\uFFFD\uFFFD\uFFFDtl\uFFFD\u007F\b\uFFFDr\uFFFD\uFFFDz\uFFFD(yw\uFFFD5\u0013\uFFFD\uFFFDL\uFFFD\uFFFDB\uFFFDR#m)\uFFFDD.\uFFFD\u6436!\u001B\uFFFD\u0000u\uFFFDB\uFFFDe?\u002B\uFFFD\u6670\u02EB\u0015\uFFFDj\uFFFDUx\uFFFD\uFFFD\n\uFFFD\u03A5\f\u05F0\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD9sub\u0000\u0019\u003E3\uFFFD\uFFFD\u0022z\uFFFDR\uFFFD\u0002N\u001B\uFFFDi\uFFFD\uFFFD?\uFFFD\u001E\u0013\u0005\uFFFD\uFFFD\uFFFD\u0014\uFFFD\uFFFDI\uFFFD\uFFFD!\uFFFDQ\u000F\uFFFD\uFFFD:\uFFFDL\b\u0018\u0013\uFFFDk\uFFFD\u077C^\uFFFD\uFFFD\u003Ca\uFFFD\uFFFDI\uFFFD\uFFFDb\uFFFDK\uFFFD0y:k!\u0015\u0019LA7\uFFFD\uFFFD\uFFFDZ#t:\uFFFD4\uFFFDP(\uFFFDv\t\uFFFD\n\u2026[truncated]",
+        "durationMs": 1062
+      }
+    ],
+    "executions": [
+      {
+        "source": "lint",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "lint"
+        ],
+        "cwd": "C:\\Users\\praka\\Desktop\\All Project\\3D-PORTFOLIO-PRAKASH",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.12.1",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.20.0",
+        "cleanup": {
+          "RootProcessId": 10540,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "production-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\Users\\praka\\Desktop\\All Project\\3D-PORTFOLIO-PRAKASH",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.12.1",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.20.0",
+        "cleanup": {
+          "RootProcessId": 7820,
+          "Completed": true,
+          "ProcessesObserved": 9,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\Users\\praka\\Desktop\\All Project\\3D-PORTFOLIO-PRAKASH",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.12.1",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.20.0",
+        "cleanup": {
+          "RootProcessId": 18236,
+          "Completed": true,
+          "ProcessesObserved": 9,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "home-page-responds",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "5175",
+          "--strictPort"
+        ],
+        "cwd": "C:\\Users\\praka\\Desktop\\All Project\\3D-PORTFOLIO-PRAKASH",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.12.1",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.20.0",
+        "cleanup": {
+          "RootProcessId": 3376,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 5,
+          "Failure": null
+        }
+      },
+      {
+        "source": "resume-download-responds",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "5175",
+          "--strictPort"
+        ],
+        "cwd": "C:\\Users\\praka\\Desktop\\All Project\\3D-PORTFOLIO-PRAKASH",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.12.1",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.20.0",
+        "cleanup": {
+          "RootProcessId": 4256,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 5,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}
