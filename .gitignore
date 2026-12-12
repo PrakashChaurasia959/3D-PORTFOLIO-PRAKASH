@@ -10,10 +10,20 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+build
+coverage
+.vercel
+.tsupgrader
 *.local
 .env
 .env.*
 !.env.example
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
 
 # Editor directories and files
 .vscode/*

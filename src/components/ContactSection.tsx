@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Check, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { PORTFOLIO_PROFILE } from '../data/portfolio';
 import { GitHubIcon, LinkedInIcon } from './BrandIcons';
 import { ScrollReveal3D } from './ScrollReveal3D';
@@ -29,6 +29,7 @@ export function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [contactNotice, setContactNotice] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const submissionInProgress = useRef(false);
 
   const handleCopyEmail = async () => {
     try {
@@ -42,6 +43,7 @@ export function ContactSection() {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submissionInProgress.current) return;
     setError(null);
     setSubmitted(false);
 
@@ -56,6 +58,7 @@ export function ContactSection() {
       return;
     }
 
+    submissionInProgress.current = true;
     setIsSubmitting(true);
     try {
       const response = await fetch('/api/contact', {
@@ -84,6 +87,7 @@ export function ContactSection() {
           : 'Unable to send your message. Please try again later.',
       );
     } finally {
+      submissionInProgress.current = false;
       setIsSubmitting(false);
     }
   };

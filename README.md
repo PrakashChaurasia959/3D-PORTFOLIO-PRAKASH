@@ -1,34 +1,93 @@
-# Prakash Chaurasia Portfolio
+# 3D Portfolio — Prakash Chaurasia
 
-React, TypeScript, and Vite portfolio with an Express API, optional MongoDB Atlas persistence, Resend email notifications, an account authentication flow, and a protected admin dashboard.
+A responsive personal portfolio featuring an interactive 3D background, project and skills showcases, a MongoDB-backed contact form, account authentication, and a protected admin dashboard.
 
-## Local setup
+## Features
 
-1. Install dependencies with `npm install`.
-2. Copy `.env.example` to `.env`.
-3. Configure `MONGODB_URI` with the Atlas URI format already shown in `.env.example`. The database username and database name are prefilled. Replace `<YOUR_PASSWORD>` and `<YOUR_CLUSTER_URL>` only when you have those values; URL-encode special characters in the password. Never commit `.env`.
-4. Generate separate random values of at least 32 characters for `JWT_SECRET` and `ADMIN_SESSION_SECRET`. Set the admin dashboard's `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` of at least 16 characters.
-5. Run `npm run dev` and open `http://127.0.0.1:4173`. The portfolio and `/api/*` routes use the same origin. `/admin` remains the single-admin contact dashboard; `/account` is for user registration, login, and password recovery.
+- Animated 3D portfolio built with React, Three.js, and Framer Motion.
+- Responsive sections for profile, skills, projects, internships, certifications, and contact.
+- Express API with MongoDB Atlas persistence through Mongoose.
+- Contact validation, spam honeypot, rate limits, and optional Resend notifications.
+- Admin sign-in and protected contact-message search/listing.
+- Account registration/login and single-use, expiring password reset tokens.
+- Vercel configuration for the static site and `/api/*` serverless routes.
 
-The API starts without MongoDB credentials. Mongoose explicitly selects the `portfolio_db` database, including when the supplied Atlas URI has no database path. `GET /api/health` reports `database: "not_configured"` until a non-placeholder Atlas URI is supplied and a request establishes a real connection. A configured URI that cannot connect reports as disconnected.
+## Technology
 
-## Authentication and password recovery
+- React 19, TypeScript, Vite, Tailwind CSS
+- Three.js, Framer Motion, Lucide React
+- Node.js, Express, Mongoose, MongoDB Atlas
+- Zod, bcryptjs, Helmet, express-rate-limit
+- Resend for optional email delivery
 
-- Account passwords are bcrypt-hashed. Sessions are signed JWTs stored in HttpOnly, SameSite=Strict cookies; the `/api/auth/me` endpoint is protected.
-- Forgot-password tokens are random, stored only as SHA-256 hashes, expire after 30 minutes, and are consumed atomically on successful reset.
-- For real reset emails, configure `RESEND_API_KEY`, a verified `RESEND_FROM_EMAIL`, and the correct `APP_BASE_URL` (HTTPS outside local development). Until configured, password recovery returns an explicit configuration error rather than claiming that an email was sent.
-- For local testing without an email provider, set `PASSWORD_RESET_DEV_MODE=true` in a non-production `.env`. The reset URL is returned only to loopback requests; do not enable this on a public or production server.
-- Contact messages are stored in MongoDB. Resend notification is optional; the API and contact form distinguish saved messages from sent/failed notifications.
+## Project structure
 
-## Security and deployment
+```text
+api/                 Express API, MongoDB connection, and Mongoose models
+pdf/                 Source resume PDF
+public/              Static assets and downloadable resume
+scripts/             Local server, tests, and resume utilities
+src/
+  assets/            Profile and project images
+  components/        Portfolio sections, account, and admin UI
+  context/           Theme context
+  data/              Portfolio content
+  types/             Shared TypeScript types
+index.html           Vite entry point
+vercel.json          Vercel build, API, and route configuration
+```
 
-Helmet security headers, same-origin checks for browser mutations, request-body limits, Zod input validation, and per-route rate limits are enabled. Rate limits use the process-local memory store; a multi-instance deployment should use a shared rate-limit store before relying on limits across serverless instances. Secrets must remain in server environment settings and must never have a `VITE_` prefix.
+## Requirements and local development
 
-Import the repository into Vercel with the included `vercel.json`. The build publishes `dist` and routes `/api/*` to `api/index.js`. Set server-only environment variables in Vercel Project Settings. Add the deployment to the Atlas network access list and verify the actual connection through `/api/health` before treating MongoDB as connected. Do not configure production `PASSWORD_RESET_DEV_MODE`.
+- Node.js `>=20.19.0`
+- npm
+- A MongoDB Atlas URI for persistent contact/account data
 
-## Validation
+```powershell
+npm install
+Copy-Item .env.example .env
+npm run dev
+```
 
-- `npm test` runs API unit/integration tests with an isolated in-memory model double, plus resume-publication tests; no Atlas or email credentials are used.
-- `npm run lint` checks project sources.
-- `npm run build` runs TypeScript project checks and creates the production site.
-- `npm run test:live-contact` sends a real contact message, checks MongoDB storage and Resend provider acceptance, then deletes the test record. Run only with verified credentials, a running server, and `CONTACT_TEST_EMAIL` set to an inbox you can inspect. Provider acceptance does not guarantee final inbox delivery.
+Open `http://127.0.0.1:4173`. The portfolio and API share the same origin. The admin dashboard is at `/admin`; account registration, login, and recovery are at `/account`.
+
+## Environment configuration
+
+Edit the project-root `.env` file. It is ignored by Git; never commit it or put server secrets in `VITE_` variables.
+
+- `MONGODB_URI`: Atlas connection URI. Mongoose selects the `portfolio_db` database.
+- `JWT_SECRET`, `ADMIN_SESSION_SECRET`: separate random secrets, at least 32 characters each.
+- `ADMIN_EMAIL`, `ADMIN_PASSWORD`: admin dashboard credentials; use a unique password of at least 16 characters.
+- `APP_BASE_URL`: public application origin used in password reset links.
+- `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CONTACT_RECIPIENT_EMAIL`: optional Resend configuration. Verify the sender domain/address with Resend.
+- `PASSWORD_RESET_DEV_MODE`: local-only reset link mode; never enable in production.
+- `CONTACT_TEST_EMAIL`: test inbox for the explicitly live contact integration script.
+
+Use `.env.example` as the template. Replace its placeholders locally with your own credentials. Special characters in MongoDB passwords must be URL-encoded. The API reports MongoDB as `not_configured` when the URI is absent or still a placeholder; a real connection is established by an API request. No email delivery is claimed until Resend is configured.
+
+## MongoDB and email
+
+Allow the deployment environment in the Atlas network access list. The API uses Mongoose models for users and contact messages and explicitly targets `portfolio_db`, even if the URI has no database path. Check `GET /api/health` after a database-backed request to see the connection status.
+
+For production password-reset email, configure Resend and an HTTPS `APP_BASE_URL`. In local development only, `PASSWORD_RESET_DEV_MODE=true` returns a reset URL to loopback requests without sending email. Contact submissions remain stored when Resend is not configured; the UI reports that email notifications are unavailable.
+
+## Tests and build
+
+```powershell
+npm test
+npm run lint
+npx tsc -b --pretty false
+npm run build
+```
+
+`npm test` runs the API tests with isolated model doubles and resume checks; it does not require Atlas or real credentials. `npm run lint` uses Oxlint. The production build runs TypeScript project checks and creates `dist/`.
+
+`npm run test:live-contact` sends a real notification and creates then removes its uniquely marked test message. Run it only when you intentionally want a real email and have configured the test inbox, server, MongoDB, and Resend.
+
+## Vercel deployment
+
+The included `vercel.json` builds `dist/` and routes `/api/*` to `api/index.js`. Configure server-only environment variables in the Vercel project settings and connect the GitHub repository to enable branch-based automatic deployments. Verify the deployed health endpoint and a safe test flow after configuration; do not enable local password-reset mode in production.
+
+## Author
+
+**Prakash Chaurasia**
