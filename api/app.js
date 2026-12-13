@@ -6,7 +6,12 @@ import helmet from 'helmet';
 import mongoose from 'mongoose';
 import { Resend } from 'resend';
 import { z } from 'zod';
-import { connectDatabase, databaseStatus } from './database.js';
+import {
+  checkDatabaseReadiness,
+  connectDatabase,
+  databaseStatus,
+  logServerError,
+} from './database.js';
 import { getModels } from './models.js';
 
 const CONTACT_WINDOW_MS = 15 * 60 * 1000;
@@ -30,7 +35,7 @@ const passwordSchema = z
 
 export const contactSchema = z.object({
   name: z.string().trim().min(2).max(100),
-  email: emailSchema,
+  email: z.string().trim().email().max(254),
   subject: z.string().trim().max(160).default(''),
   message: z.string().trim().min(10).max(5000),
   website: z.string().max(500).optional(),
@@ -241,7 +246,35 @@ async function sendPasswordResetEmail(email, url) {
     subject: 'Reset your portfolio account password',
     text: `Use this one-time link to reset your password. It expires in 30 minutes:\n\n${url}\n\nIf you did not request this, you can ignore this email.`,
   });
-  if (error) throw new Error('Password reset email delivery failed.');
+  if (error) {
+    const deliveryError = new Error(error.message || 'Password reset email delivery failed.');
+    deliveryError.name = error.name || 'ResendError';
+    if (error.statusCode !== undefined) deliveryError.code = error.statusCode;
+    throw deliveryError;
+  }
+}
+
+async function sendContactNotification({ name, email, subject, message }) {
+  const resend = new Resend(requiredEnv('RESEND_API_KEY'));
+  const { error } = await resend.emails.send({
+    from: requiredEnv('RESEND_FROM_EMAIL'),
+    to: [requiredEnv('CONTACT_RECIPIENT_EMAIL')],
+    replyTo: email,
+    subject: subject || `Portfolio message from ${name}`,
+    text: [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Subject: ${subject || '(not provided)'}`,
+      '',
+      message,
+    ].join('\n'),
+  });
+  if (error) {
+    const deliveryError = new Error(error.message || 'Contact email delivery failed.');
+    deliveryError.name = error.name || 'ResendError';
+    if (error.statusCode !== undefined) deliveryError.code = error.statusCode;
+    throw deliveryError;
+  }
 }
 
 function responseForValidation(res, parsed, message) {
@@ -258,6 +291,8 @@ export function createApp({
   database = connectDatabase,
   models = getModels,
   dbStatus = databaseStatus,
+  dbReady = checkDatabaseReadiness,
+  sendContactEmail = sendContactNotification,
 } = {}) {
   const app = express();
   app.disable('x-powered-by');
@@ -299,19 +334,46 @@ export function createApp({
     });
   });
 
+  app.get('/api/health/live', (_req, res) => {
+    res.json({ status: 'ok' });
+  });
+
+  app.get('/api/health/ready', async (_req, res) => {
+    try {
+      await dbReady();
+      const database = dbStatus();
+      if (database !== 'connected') {
+        return res.status(503).json({ status: 'not_ready', database });
+      }
+      return res.json({ status: 'ready', database });
+    } catch (error) {
+      logServerError('MongoDB readiness check failed.', error);
+      return res.status(503).json({ status: 'not_ready', database: dbStatus() });
+    }
+  });
+
   app.post('/api/contact', rateLimiter(5, 'Too many messages. Please try again later.'), async (req, res) => {
     const parsed = contactSchema.safeParse(req.body);
     if (responseForValidation(res, parsed, 'Please check the message fields and try again.')) return;
     if (parsed.data.website) return res.status(202).json({ accepted: true });
 
-    await database();
-    const { ContactMessage } = models();
-    const record = await ContactMessage.create({
-      name: parsed.data.name,
-      email: parsed.data.email,
-      subject: parsed.data.subject,
-      message: parsed.data.message,
-    });
+    let ContactMessage;
+    let record;
+    try {
+      await database();
+      ({ ContactMessage } = models());
+      record = await ContactMessage.create({
+        name: parsed.data.name,
+        email: parsed.data.email,
+        subject: parsed.data.subject,
+        message: parsed.data.message,
+      });
+    } catch (error) {
+      logServerError('Contact message persistence failed.', error);
+      return res.status(503).json({
+        error: 'Your message could not be saved because storage is temporarily unavailable. Please try again later.',
+      });
+    }
 
     let notificationStatus = 'not_configured';
     const contactEmailConfigured = Boolean(
@@ -322,30 +384,20 @@ export function createApp({
     if (contactEmailConfigured) {
       notificationStatus = 'failed';
       try {
-        const resend = new Resend(requiredEnv('RESEND_API_KEY'));
-        const { error } = await resend.emails.send({
-          from: requiredEnv('RESEND_FROM_EMAIL'),
-          to: [requiredEnv('CONTACT_RECIPIENT_EMAIL')],
-          replyTo: parsed.data.email,
-          subject: parsed.data.subject || `Portfolio message from ${parsed.data.name}`,
-          text: [
-            `Name: ${parsed.data.name}`,
-            `Email: ${parsed.data.email}`,
-            `Subject: ${parsed.data.subject || '(not provided)'}`,
-            '',
-            parsed.data.message,
-          ].join('\n'),
-        });
-        if (error) throw new Error('Contact email delivery failed.');
+        await sendContactEmail(parsed.data);
         notificationStatus = 'sent';
-      } catch {
-        console.error('Contact notification failed.');
+      } catch (error) {
+        logServerError('Contact email delivery failed.', error);
       }
     }
-    await ContactMessage.updateOne(
-      { _id: record._id },
-      { $set: { notificationStatus } },
-    );
+    try {
+      await ContactMessage.updateOne(
+        { _id: record._id },
+        { $set: { notificationStatus } },
+      );
+    } catch (error) {
+      logServerError('Contact notification status update failed.', error);
+    }
     return res.status(201).json({ accepted: true, notificationStatus });
   });
 
@@ -428,8 +480,8 @@ export function createApp({
 
       try {
         await sendPasswordResetEmail(user.email, url);
-      } catch {
-        console.error('Password reset email delivery failed.');
+      } catch (error) {
+        logServerError('Password reset email delivery failed.', error);
       }
       return res.status(202).json(GENERIC_RESET_RESPONSE);
     },
@@ -537,7 +589,7 @@ export function createApp({
 
   app.use((error, _req, res, _next) => {
     const status = Number.isInteger(error.status) ? error.status : 503;
-    if (status >= 500) console.error('API request failed.');
+    if (status >= 500) logServerError('API request failed.', error);
     res.status(status).json({
       error:
         status === 503

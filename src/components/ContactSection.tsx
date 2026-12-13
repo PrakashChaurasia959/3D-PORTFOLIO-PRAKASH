@@ -47,13 +47,38 @@ export function ContactSection() {
     setError(null);
     setSubmitted(false);
 
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const subject = form.subject.trim();
+    const message = form.message.trim();
+
+    if (name.length < 2 || name.length > 100) {
+      setError('Your name must be between 2 and 100 characters.');
+      return;
+    }
+
+    if (email.length > 254) {
+      setError('Please enter an email address under 255 characters.');
+      return;
+    }
+
+    if (subject.length > 160) {
+      setError('Your subject must be 160 characters or fewer.');
+      return;
+    }
+
+    if (message.length < 10 || message.length > 5000) {
+      setError('Your message must be between 10 and 5000 characters.');
+      return;
+    }
+
+    if (!email) {
       setError('Please enter your name, email address, and message.');
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(form.email.trim())) {
+    if (!emailRegex.test(email)) {
       setError('Please enter a valid email address.');
       return;
     }
@@ -64,7 +89,7 @@ export function ContactSection() {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, name, email, subject, message }),
       });
       const result = (await response.json()) as {
         error?: string;
@@ -74,7 +99,7 @@ export function ContactSection() {
       setSubmitted(true);
       setContactNotice(
         result.notificationStatus === 'sent'
-          ? 'Your message was saved and an email notification was sent.'
+          ? 'Your message was saved and Resend accepted the email notification.'
           : result.notificationStatus === 'failed'
             ? 'Your message was saved, but its email notification could not be sent.'
             : 'Your message was saved. Email notifications are not configured yet.',
@@ -230,7 +255,7 @@ export function ContactSection() {
                     Send a Message
                   </h3>
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    Your message is delivered securely to {PORTFOLIO_PROFILE.email}.
+                    Your message will be saved securely, and an email notification will be attempted.
                   </p>
                 </div>
               </div>
@@ -261,6 +286,7 @@ export function ContactSection() {
                     name="name"
                     type="text"
                     required
+                    maxLength={100}
                     value={form.name}
                     onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
                     placeholder="Recruiter or Engineer Name"
@@ -280,6 +306,7 @@ export function ContactSection() {
                     name="email"
                     type="email"
                     required
+                    maxLength={254}
                     value={form.email}
                     onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
                     placeholder="you@company.com"
@@ -299,6 +326,7 @@ export function ContactSection() {
                   id="contact-subject"
                   name="subject"
                   type="text"
+                  maxLength={160}
                   value={form.subject}
                   onChange={(e) => setForm((prev) => ({ ...prev, subject: e.target.value }))}
                   placeholder="Software Developer Opportunity / Interview"
@@ -318,6 +346,7 @@ export function ContactSection() {
                   name="message"
                   rows={4}
                   required
+                  maxLength={5000}
                   value={form.message}
                   onChange={(e) => setForm((prev) => ({ ...prev, message: e.target.value }))}
                   placeholder="Share role details, interview availability, or project collaboration notes..."

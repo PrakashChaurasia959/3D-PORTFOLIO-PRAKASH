@@ -24,6 +24,17 @@ test('contact API accepts valid, trimmed message details', () => {
   });
 });
 
+test('contact API preserves the sender address casing for reply-to', () => {
+  const result = contactSchema.safeParse({
+    name: 'Portfolio visitor',
+    email: ' Person+Work@Example.com ',
+    message: 'Please contact me about an opportunity.',
+  });
+
+  assert.equal(result.success, true);
+  assert.equal(result.data.email, 'Person+Work@Example.com');
+});
+
 test('contact API rejects invalid addresses and oversized messages', () => {
   const result = contactSchema.safeParse({
     name: 'Visitor',
@@ -67,6 +78,8 @@ test('account, password recovery, contact persistence, and API security work wit
   const users = [];
   const contacts = [];
   let databaseUnavailable = false;
+  let readinessAvailable = false;
+  const emailNotifications = [];
   const User = {
     async create(data) {
       if (users.some((user) => user.email === data.email)) {
@@ -125,7 +138,14 @@ test('account, password recovery, contact persistence, and API security work wit
         }
       },
       models: () => ({ User, ContactMessage }),
-      dbStatus: () => 'not_configured',
+      dbStatus: () => (readinessAvailable ? 'connected' : 'not_configured'),
+      dbReady: async () => {
+        if (!readinessAvailable) throw new Error('Synthetic database is unavailable.');
+      },
+      sendContactEmail: async (data) => {
+        emailNotifications.push(data);
+        throw new Error('Synthetic Resend delivery failure.');
+      },
     }),
   );
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -152,6 +172,17 @@ test('account, password recovery, contact persistence, and API security work wit
   });
   assert.equal(health.headers.get('x-content-type-options'), 'nosniff');
   assert.equal(health.headers.get('x-powered-by'), null);
+  const live = await request('/api/health/live');
+  assert.equal(live.status, 200);
+  assert.deepEqual(await live.json(), { status: 'ok' });
+  const notReady = await request('/api/health/ready');
+  assert.equal(notReady.status, 503);
+  assert.deepEqual(await notReady.json(), { status: 'not_ready', database: 'not_configured' });
+  readinessAvailable = true;
+  const ready = await request('/api/health/ready');
+  assert.equal(ready.status, 200);
+  assert.deepEqual(await ready.json(), { status: 'ready', database: 'connected' });
+  readinessAvailable = false;
 
   const invalidRegistration = await request('/api/auth/register', {
     email: 'not-an-email',
@@ -209,14 +240,39 @@ test('account, password recovery, contact persistence, and API security work wit
   assert.equal((await contact.json()).notificationStatus, 'not_configured');
   assert.equal(contacts.length, 1);
   assert.equal(contacts[0].notificationStatus, 'not_configured');
+
+  process.env.RESEND_API_KEY = 'synthetic-resend-api-key';
+  process.env.RESEND_FROM_EMAIL = 'portfolio@example.com';
+  process.env.CONTACT_RECIPIENT_EMAIL = 'owner@example.com';
+  const failedEmailContact = await request('/api/contact', {
+    name: 'Portfolio visitor',
+    email: ' Visitor+Reply@Example.com ',
+    subject: 'A project',
+    message: 'I would like to discuss an opportunity.',
+  });
+  assert.equal(failedEmailContact.status, 201);
+  assert.deepEqual(await failedEmailContact.json(), {
+    accepted: true,
+    notificationStatus: 'failed',
+  });
+  assert.equal(contacts.length, 2);
+  assert.equal(contacts[1].email, 'Visitor+Reply@Example.com');
+  assert.equal(contacts[1].notificationStatus, 'failed');
+  assert.equal(emailNotifications[0].email, 'Visitor+Reply@Example.com');
+
+  delete process.env.RESEND_API_KEY;
+  delete process.env.RESEND_FROM_EMAIL;
+  delete process.env.CONTACT_RECIPIENT_EMAIL;
   databaseUnavailable = true;
   const unavailableContact = await request('/api/contact', {
     name: 'Portfolio visitor',
     email: 'visitor@example.com',
     message: 'A valid message that cannot be stored while MongoDB is unavailable.',
   });
-  assert.equal(unavailableContact.status, 503);
-  assert.equal(contacts.length, 1);
+  const unavailableBody = await unavailableContact.json();
+  assert.equal(unavailableContact.status, 503, JSON.stringify(unavailableBody));
+  assert.match(unavailableBody.error, /could not be saved/i);
+  assert.equal(contacts.length, 2);
   databaseUnavailable = false;
 
   process.env.PASSWORD_RESET_DEV_MODE = 'false';

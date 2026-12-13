@@ -67,9 +67,9 @@ Use `.env.example` as the template. Replace its placeholders locally with your o
 
 ## MongoDB and email
 
-Allow the deployment environment in the Atlas network access list. The API uses Mongoose models for users and contact messages and explicitly targets `portfolio_db`, even if the URI has no database path. Check `GET /api/health` after a database-backed request to see the connection status.
+Allow the deployment environment in the Atlas network access list. The API uses Mongoose models for users and contact messages and explicitly targets `portfolio_db`, even if the URI has no database path. `GET /api/health` reports configuration and connection status, `GET /api/health/live` checks that the function is running, and `GET /api/health/ready` performs a MongoDB ping and returns HTTP 503 unless the database is ready.
 
-For production password-reset email, configure Resend and an HTTPS `APP_BASE_URL`. In local development only, `PASSWORD_RESET_DEV_MODE=true` returns a reset URL to loopback requests without sending email. Contact submissions remain stored when Resend is not configured; the UI reports that email notifications are unavailable.
+For production password-reset email, configure Resend and an HTTPS `APP_BASE_URL`. In local development only, `PASSWORD_RESET_DEV_MODE=true` returns a reset URL to loopback requests without sending email. Contact submissions are saved before attempting Resend, and the UI distinguishes saved messages from sent, failed, or unconfigured email notifications. The health endpoint's email flags indicate configuration only, not verified delivery.
 
 ## Tests and build
 
