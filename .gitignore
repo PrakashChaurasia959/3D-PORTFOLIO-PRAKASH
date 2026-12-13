@@ -35,3 +35,6 @@ credentials/
 *.njsproj
 *.sln
 *.sw?
+
+.vercel
+.env*
